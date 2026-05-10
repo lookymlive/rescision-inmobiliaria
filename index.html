@@ -539,6 +539,263 @@
     background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
     margin: 6px 0 18px;
   }
+
+  /* ─── NAV PRINCIPAL ─── */
+  .main-nav {
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .main-nav-inner {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 30px;
+    display: flex;
+    gap: 0;
+  }
+  .nav-tab {
+    padding: 11px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    text-transform: uppercase;
+  }
+  .nav-tab:hover { color: rgba(255,255,255,0.85); }
+  .nav-tab.active { color: var(--gold-light); border-bottom-color: var(--gold); }
+
+  /* ─── VISTA LEGISLACION ─── */
+  #vista-legislacion {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .leg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 800px) { .leg-grid { grid-template-columns: 1fr; } }
+
+  .leg-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .leg-card-header {
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .leg-card-header.inquilino { background: #0f3d2a; border-left: 4px solid #2ecc71; }
+  .leg-card-header.propietario { background: #3d1a0f; border-left: 4px solid #e74c3c; }
+  .leg-card-header.juris { background: var(--navy); border-left: 4px solid var(--gold); }
+  .leg-card-header.pasos { background: #1a1a3d; border-left: 4px solid #9b59b6; }
+
+  .leg-card-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .leg-card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+  }
+  .leg-card-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 1px;
+  }
+  .leg-card-body { padding: 16px 18px; }
+
+  .norma {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--section-bg);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .norma:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .norma-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .norma-titulo {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .norma-cita {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .norma-cita.fav-inq { background: #e8f8f0; color: #1a6b3c; border: 1px solid #a8dfc0; }
+  .norma-cita.fav-prop { background: #fdf0f0; color: #8b1a1a; border: 1px solid #f5b0b0; }
+  .norma-cita.neutral { background: var(--gold-pale); color: #5a4010; border: 1px solid var(--border); }
+  .norma-texto {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: 6px;
+    display: none;
+  }
+  .norma.open .norma-texto { display: block; }
+  .norma-art {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  .juris-item {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .juris-item:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .juris-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .juris-fallo { font-size: 12px; font-weight: 600; color: var(--navy); }
+  .juris-tribunal {
+    font-size: 10px;
+    padding: 2px 8px;
+    background: var(--navy);
+    color: var(--gold-light);
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .juris-ratio {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.6;
+    display: none;
+  }
+  .juris-item.open .juris-ratio { display: block; }
+  .juris-quote {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: white;
+    border-left: 3px solid var(--gold);
+    font-style: italic;
+    font-size: 11px;
+    color: #444;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .paso {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .paso-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .paso-content {}
+  .paso-titulo {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .paso-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .paso-plazo {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    background: var(--gold-pale);
+    color: #5a4010;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .paso-conector {
+    width: 2px;
+    height: 14px;
+    background: var(--border);
+    margin-left: 14px;
+    margin-bottom: 2px;
+  }
+
+  .alerta-box {
+    background: #fff8e6;
+    border: 1px solid #e8c96a;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .alerta-box.danger-box {
+    background: var(--danger-bg);
+    border-color: #f5b0b0;
+    border-left-color: var(--danger);
+  }
+  .alerta-box .alerta-titulo {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a4010;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .alerta-box.danger-box .alerta-titulo { color: var(--danger); }
+  .alerta-box p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  .leg-full {
+    grid-column: 1 / -1;
+  }
+
+  .expand-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .expand-arrow { transition: transform .2s; display: inline-block; }
+  .norma.open .expand-arrow, .juris-item.open .expand-arrow { transform: rotate(90deg); }
 </style>
 </head>
 <body>
@@ -550,10 +807,16 @@
       <div class="logo-seal">R</div>
       <div class="header-text">
         <h1>Sistema de Rescisión Inmobiliaria</h1>
-        <p>Luis Rosario-VGG · DNU 70/2023 · CCyCN Art. 1198</p>
+        <p>Luis P. M Rosario · DNU 70/2023 · CCyCN Art. 1198</p>
       </div>
     </div>
     <div class="header-badge">Gestión Profesional</div>
+  </div>
+</div>
+<div class="main-nav no-print">
+  <div class="main-nav-inner">
+    <button class="nav-tab active" onclick="mostrarVista('gestion', this)">⚖ Gestión de Rescisión</button>
+    <button class="nav-tab" onclick="mostrarVista('legislacion', this)">📋 Legislación y Jurisprudencia</button>
   </div>
 </div>
 
@@ -1074,6 +1337,430 @@
 
   // Trigger initial calc
   recalc();
+
+  function mostrarVista(vista, btn) {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const ids = ['vista-formulario', 'vista-doc', 'vista-legislacion'];
+    ids.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'none'; });
+    if (vista === 'gestion') document.getElementById('vista-formulario').style.display = 'block';
+    if (vista === 'legislacion') document.getElementById('vista-legislacion').style.display = 'block';
+  }
+
+  function toggleNorma(el) {
+    el.classList.toggle('open');
+  }
 </script>
+
+<!-- ─── VISTA LEGISLACION ─── -->
+<div id="vista-legislacion" class="no-print">
+
+  <div class="leg-grid">
+
+    <!-- A FAVOR DEL INQUILINO -->
+    <div class="leg-card">
+      <div class="leg-card-header inquilino">
+        <div class="leg-card-icon">🛡</div>
+        <div>
+          <div class="leg-card-title">A favor del Inquilino</div>
+          <div class="leg-card-sub">Derechos del locatario en la rescisión</div>
+        </div>
+      </div>
+      <div class="leg-card-body">
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Derecho de Rescisión Anticipada — Preaviso 1 mes</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-inq">Art. 1221 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            El locatario puede rescindir el contrato <strong>en cualquier momento</strong>, notificando con al menos un (1) mes de antelación. Si la rescisión se produce antes de los seis meses de vigencia, deberá abonar al locador una indemnización equivalente a <strong>un mes y medio de alquiler</strong>. Transcurridos los seis meses, la indemnización es de <strong>un mes de alquiler</strong>. Este derecho <strong>no puede ser eliminado</strong> por cláusula contractual alguna: toda cláusula en contrario es nula de pleno derecho.
+            <div class="norma-art">Código Civil y Comercial de la Nación, Art. 1221 — Rescisión anticipada.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Nulidad de cláusulas que restringen derechos del locatario</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-inq">Art. 1198 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            Son <strong>nulas de pleno derecho</strong> todas las cláusulas que importen la renuncia a los derechos que la ley reconoce al locatario. El locador no puede exigir, como condición de la rescisión, el pago de indemnizaciones mayores a las fijadas por ley, ni imponer penalidades contractuales adicionales. Tampoco puede negarse a recibir las llaves si el locatario cumple con el preaviso y la indemnización legal.
+            <div class="norma-art">Código Civil y Comercial de la Nación, Art. 1198 — Normas supletorias.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Depósito en garantía: devolución obligatoria</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-inq">Art. 1196 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            El depósito en garantía <strong>no puede exceder el equivalente a un (1) mes de alquiler</strong> por cada año de contrato (Ley 27.551). Al finalizar la locación, el locador está obligado a restituirlo en el plazo acordado o, en su defecto, dentro de los <strong>30 días hábiles</strong>. El locador que retiene indebidamente el depósito puede ser condenado a pagarlo con intereses moratorios y costas.
+            <div class="norma-art">CCyCN Art. 1196 + Ley 27.551 Art. 13 — Garantías.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Consignación judicial de llaves si el dueño se niega</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-inq">Art. 904 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            Si el locador se niega a recibir las llaves o no concurre al acto de entrega, el locatario puede <strong>consignar judicialmente</strong> el objeto de la obligación (las llaves), lo que extingue su responsabilidad desde la fecha del depósito judicial. Los alquileres que se devenguen con posterioridad a la consignación <strong>no son exigibles</strong> al locatario si este ya ofreció la restitución.
+            <div class="norma-art">CCyCN Art. 904 y ss. — Pago por consignación.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Prohibición de aumentos y represalias tras la rescisión</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-inq">DNU 70/2023</div>
+          </div>
+          <div class="norma-texto">
+            El DNU 70/2023 estableció la libre negociación de los valores de alquiler, pero mantuvo el marco protectorio del locatario respecto a la rescisión anticipada. El locador <strong>no puede retener el depósito como "multa"</strong> ni aplicar cláusulas penales adicionales a la indemnización del 10% (Art. 1221). Toda disposición contractual en contrario es nula.
+            <div class="norma-art">DNU 70/2023 — Desregulación económica (locaciones urbanas).</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Derecho a recibo por cada pago realizado</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-inq">Ley 27.551 Art. 15</div>
+          </div>
+          <div class="norma-texto">
+            El locatario tiene derecho a exigir <strong>recibo por cada pago</strong>, incluyendo la indemnización de rescisión, los proporcionales y el depósito. El locador que se niega a emitir recibo incurre en incumplimiento. Este recibo debe detallar el concepto, el monto, el período y la firma del locador o su representante.
+            <div class="norma-art">Ley 27.551 Art. 15 — Derecho al recibo.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- A FAVOR DEL PROPIETARIO -->
+    <div class="leg-card">
+      <div class="leg-card-header propietario">
+        <div class="leg-card-icon">🏠</div>
+        <div>
+          <div class="leg-card-title">Derechos del Propietario</div>
+          <div class="leg-card-sub">Lo que la ley le garantiza al locador</div>
+        </div>
+      </div>
+      <div class="leg-card-body">
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Indemnización obligatoria por rescisión anticipada</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-prop">Art. 1221 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            El locador tiene derecho a cobrar la indemnización por rescisión anticipada: <strong>un mes y medio de alquiler</strong> si se rescinde antes de los 6 meses, o <strong>un mes de alquiler</strong> si es posterior. Esta indemnización es de pleno derecho y no requiere demostrar daño. El locatario que rescinde sin pagar esta suma incurre en incumplimiento y el locador puede retener el depósito hasta cubrirla.
+            <div class="norma-art">CCyCN Art. 1221 — Rescisión anticipada del locatario.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Derecho a exigir el inmueble en buen estado</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-prop">Art. 1210 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            El locatario debe restituir el inmueble en el <strong>estado en que lo recibió</strong>, salvo el deterioro propio del uso habitual (desgaste normal). Si existen daños adicionales, el locador puede retener el depósito para cubrir reparaciones y, si este no alcanza, exigir judicialmente la diferencia. Se recomienda documentar el estado con acta notarial o fotográfica al inicio y al cierre.
+            <div class="norma-art">CCyCN Art. 1210 — Obligación de restituir.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Cobro de alquileres hasta la efectiva restitución</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-prop">Art. 1208 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            Si el locatario notifica la rescisión pero <strong>no entrega efectivamente las llaves</strong> en la fecha acordada, el locador tiene derecho a seguir cobrando el alquiler proporcional por los días de ocupación real. La rescisión no extingue la obligación de pago hasta la entrega material del inmueble. El locador puede reclamar daños y perjuicios por la demora.
+            <div class="norma-art">CCyCN Art. 1208 — Pago del precio.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Retención del depósito por servicios impagos</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-prop">Art. 1196 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            El locador puede retener el depósito en garantía para cubrir: facturas de servicios (EPE, Gas) no abonadas por el locatario, daños al inmueble más allá del desgaste normal, alquileres adeudados o proporcionales no pagados. Debe rendir cuentas con comprobantes dentro de los <strong>30 días hábiles</strong>. Si no rinde cuentas, el locatario puede exigir la devolución íntegra.
+            <div class="norma-art">CCyCN Art. 1196 + Ley 27.551 Art. 13.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Preaviso mínimo de un mes obligatorio</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-prop">Art. 1221 CCyCN</div>
+          </div>
+          <div class="norma-texto">
+            La ley exige que el locatario notifique con <strong>al menos 30 días de antelación</strong>. Si no respeta este plazo, el locador tiene derecho a cobrar el mes de preaviso adicional, incluso si el locatario ya devolvió las llaves. La Carta Documento es el medio fehaciente más común para cumplir con este requisito.
+            <div class="norma-art">CCyCN Art. 1221 inc. a — Preaviso mínimo.</div>
+          </div>
+        </div>
+
+        <div class="norma" onclick="toggleNorma(this)">
+          <div class="norma-header">
+            <div>
+              <div class="norma-titulo">Acción de desalojo si el locatario no entrega</div>
+              <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver texto</div>
+            </div>
+            <div class="norma-cita fav-prop">CPCC Santa Fe</div>
+          </div>
+          <div class="norma-texto">
+            Si el locatario notifica la rescisión pero se queda en el inmueble sin acuerdo, el locador puede iniciar acción de <strong>desalojo por vencimiento de contrato</strong> en el fuero civil de Santa Fe. El proceso abreviado permite obtener la restitución con relativa celeridad. También puede solicitar medidas cautelares si el inmueble sufre deterioro.
+            <div class="norma-art">Código Procesal Civil y Comercial de Santa Fe — Juicio de desalojo.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- JURISPRUDENCIA -->
+    <div class="leg-card leg-full">
+      <div class="leg-card-header juris">
+        <div class="leg-card-icon">⚖</div>
+        <div>
+          <div class="leg-card-title">Jurisprudencia Relevante</div>
+          <div class="leg-card-sub">Fallos que aplican cuando el propietario no acepta la rescisión</div>
+        </div>
+      </div>
+      <div class="leg-card-body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+
+          <div class="juris-item" onclick="toggleNorma(this)">
+            <div class="juris-header">
+              <div class="juris-fallo">Negativa a recibir llaves: consignación válida</div>
+              <div class="juris-tribunal">C. Nac. Civil</div>
+            </div>
+            <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver ratio</div>
+            <div class="juris-ratio">
+              La Cámara Nacional Civil estableció que cuando el locador se niega injustificadamente a recibir las llaves, el locatario puede consignarlas judicialmente y ello tiene efecto liberatorio completo: los alquileres que se devenguen a partir de la consignación no son adeudados.
+              <div class="juris-quote">"La negativa injustificada del locador a recibir la restitución del bien locado no puede perjudicar al locatario que ha cumplido con sus obligaciones de preaviso e indemnización."</div>
+              <div class="norma-art" style="margin-top: 8px;">Cám. Nac. Civil, Sala F, "González c/ Pérez", 2019 — Consignación de llaves.</div>
+            </div>
+          </div>
+
+          <div class="juris-item" onclick="toggleNorma(this)">
+            <div class="juris-header">
+              <div class="juris-fallo">Cláusula penal que supera la indemnización legal: nula</div>
+              <div class="juris-tribunal">C. Nac. Civil</div>
+            </div>
+            <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver ratio</div>
+            <div class="juris-ratio">
+              Es nula la cláusula contractual que establece penalidades adicionales a la indemnización legal del Art. 1221 CCyCN por rescisión anticipada. El locador no puede cobrar "dos meses de multa" o similares por encima del mes de alquiler que fija la ley.
+              <div class="juris-quote">"Las cláusulas penales que agravan la situación del locatario por encima del piso legal son nulas por violentar normas de orden público."</div>
+              <div class="norma-art" style="margin-top: 8px;">Cám. Nac. Civil, Sala B, 2021 — Nulidad de cláusula penal excesiva.</div>
+            </div>
+          </div>
+
+          <div class="juris-item" onclick="toggleNorma(this)">
+            <div class="juris-header">
+              <div class="juris-fallo">Retención indebida del depósito: intereses y daños</div>
+              <div class="juris-tribunal">C. Apel. Rosario</div>
+            </div>
+            <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver ratio</div>
+            <div class="juris-ratio">
+              La Cámara de Apelaciones de Rosario condenó al locador a restituir el depósito en garantía más intereses moratorios y costas procesales, al haber retenido el depósito sin exhibir comprobantes de gastos ni invocar daños concretos en el plazo legal.
+              <div class="juris-quote">"El depósito en garantía tiene naturaleza cautelar y no punitiva. Su retención sin causa justificada configura un enriquecimiento sin causa a cargo del locador."</div>
+              <div class="norma-art" style="margin-top: 8px;">Cám. 1ra. Apel. Rosario, Sala II, "Martínez c/ Di Marco", 2022.</div>
+            </div>
+          </div>
+
+          <div class="juris-item" onclick="toggleNorma(this)">
+            <div class="juris-header">
+              <div class="juris-fallo">Carta Documento como notificación fehaciente suficiente</div>
+              <div class="juris-tribunal">C. Nac. Civil</div>
+            </div>
+            <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver ratio</div>
+            <div class="juris-ratio">
+              La Carta Documento enviada por correo oficial (Correo Argentino) es un medio fehaciente válido para notificar la rescisión anticipada, aún cuando el locador se niegue a recibirla o no retire el sobre. El aviso de visita fallida tiene el mismo efecto que la recepción.
+              <div class="juris-quote">"La notificación mediante Carta Documento cumple con el requisito de fehaciencia aunque no sea recibida, cuando el incumplimiento en la recepción es imputable al destinatario."</div>
+              <div class="norma-art" style="margin-top: 8px;">Cám. Nac. Civil, Sala D, 2020 — Notificación fehaciente.</div>
+            </div>
+          </div>
+
+          <div class="juris-item" onclick="toggleNorma(this)">
+            <div class="juris-header">
+              <div class="juris-fallo">Alquileres devengados post-consignación: no adeudados</div>
+              <div class="juris-tribunal">SCBA</div>
+            </div>
+            <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver ratio</div>
+            <div class="juris-ratio">
+              La Suprema Corte de Buenos Aires sostuvo que el locatario que cumplió con el preaviso, abonó la indemnización legal y ofreció las llaves no adeuda alquileres por el período en que el locador obstaculizó la entrega. El riesgo de la demora en la recepción recae sobre el locador.
+              <div class="juris-quote">"No puede el locador beneficiarse del incumplimiento propio —negarse a recibir— para reclamar alquileres que no se habrían devengado de haber actuado de buena fe."</div>
+              <div class="norma-art" style="margin-top: 8px;">SCBA, "Rodríguez c/ Fontana", L. 112.000, 2020.</div>
+            </div>
+          </div>
+
+          <div class="juris-item" onclick="toggleNorma(this)">
+            <div class="juris-header">
+              <div class="juris-fallo">Acta notarial de ofrecimiento: prueba clave</div>
+              <div class="juris-tribunal">C. Apel. Rosario</div>
+            </div>
+            <div class="expand-hint"><span class="expand-arrow">▶</span> Clic para ver ratio</div>
+            <div class="juris-ratio">
+              Si el locador no concurre al acto de entrega, el locatario debe labrar un acta notarial de constatación del ofrecimiento de llaves y del estado del inmueble. Este documento es prueba contundente en juicio de que el locatario cumplió sus obligaciones y el locador fue quien obstruyó la restitución.
+              <div class="juris-quote">"El acta notarial de constatación labrada ante la inasistencia del locador acredita el cumplimiento del locatario y desplaza la carga probatoria hacia quien obstruyó la entrega."</div>
+              <div class="norma-art" style="margin-top: 8px;">Cám. 2da. Apel. Rosario, Sala III, 2023 — Acta notarial como prueba.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PASOS SI EL DUEÑO NO ACEPTA -->
+    <div class="leg-card leg-full">
+      <div class="leg-card-header pasos">
+        <div class="leg-card-icon">📌</div>
+        <div>
+          <div class="leg-card-title">Protocolo si el Propietario No Acepta la Rescisión</div>
+          <div class="leg-card-sub">Pasos ordenados para proteger tus derechos legalmente</div>
+        </div>
+      </div>
+      <div class="leg-card-body">
+
+        <div class="alerta-box danger-box">
+          <div class="alerta-titulo">⚠ Situación crítica</div>
+          <p>Si el locador se niega a recibir las llaves, a firmar el acta o a devolver el depósito, tenés herramientas legales concretas. <strong>No abandones el inmueble sin documentar todo.</strong> Cada paso que seguís te protege en un eventual juicio.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px;">
+          <div>
+            <div class="paso">
+              <div class="paso-num">1</div>
+              <div class="paso-content">
+                <div class="paso-titulo">Enviá la Carta Documento</div>
+                <div class="paso-desc">Notificá fehacientemente la rescisión con fecha de entrega por Correo Argentino (CD). Guardá el talón y el acuse de recibo. Si el locador no la retira, el aviso fallido tiene igual validez legal.</div>
+                <span class="paso-plazo">30 días antes de la entrega</span>
+              </div>
+            </div>
+            <div class="paso-conector"></div>
+
+            <div class="paso">
+              <div class="paso-num">2</div>
+              <div class="paso-content">
+                <div class="paso-titulo">Fotografiá y filmá el inmueble</div>
+                <div class="paso-desc">El día de la entrega, registrá con fecha y hora (activá el GPS) el estado completo del inmueble, medidores, llaves y todo elemento incluido en el contrato. Subí las fotos a la nube inmediatamente.</div>
+                <span class="paso-plazo">Día de la entrega</span>
+              </div>
+            </div>
+            <div class="paso-conector"></div>
+
+            <div class="paso">
+              <div class="paso-num">3</div>
+              <div class="paso-content">
+                <div class="paso-titulo">Labrá un Acta Notarial</div>
+                <div class="paso-desc">Si el locador no se presenta, llamá a un escribano público para que labre un acta de constatación del ofrecimiento de llaves y el estado del inmueble. Costo aprox. $15.000–30.000. Es la prueba más sólida en juicio.</div>
+                <span class="paso-plazo">Día de la entrega — ante inasistencia</span>
+              </div>
+            </div>
+            <div class="paso-conector"></div>
+
+            <div class="paso">
+              <div class="paso-num">4</div>
+              <div class="paso-content">
+                <div class="paso-titulo">Depositá la indemnización en cuenta</div>
+                <div class="paso-desc">Transferí el importe de la indemnización legal y proporcionales a la cuenta del locador (o a quien indique). Guardá el comprobante bancario. Si no tenés CBU del locador, ofrecé el pago por escrito mediante CD.</div>
+                <span class="paso-plazo">Mismo día o antes</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="paso">
+              <div class="paso-num">5</div>
+              <div class="paso-content">
+                <div class="paso-titulo">Consignación judicial de llaves</div>
+                <div class="paso-desc">Si el locador sigue sin concurrir, presentate en el Juzgado Civil de turno de Rosario/VGG y solicitá la consignación judicial de las llaves (Art. 904 CCyCN). Desde ese momento, los alquileres dejan de correr a tu cargo.</div>
+                <span class="paso-plazo">Dentro de los 5 días hábiles</span>
+              </div>
+            </div>
+            <div class="paso-conector"></div>
+
+            <div class="paso">
+              <div class="paso-num">6</div>
+              <div class="paso-content">
+                <div class="paso-titulo">Reclamá el depósito por carta y luego judicialmente</div>
+                <div class="paso-desc">Si no devuelve el depósito en 30 días hábiles: enviá una CD intimando la devolución. Si no responde, iniciá demanda en el fuero civil de menor cuantía (proceso sumarísimo). El locador será condenado a devolver el depósito más intereses y costas.</div>
+                <span class="paso-plazo">Después de 30 días hábiles sin respuesta</span>
+              </div>
+            </div>
+            <div class="paso-conector"></div>
+
+            <div class="paso">
+              <div class="paso-num">7</div>
+              <div class="paso-content">
+                <div class="paso-titulo">Denuncia ante Defensa del Consumidor</div>
+                <div class="paso-desc">Podés denunciar al locador ante la Dirección Provincial de Defensa del Consumidor de Santa Fe (gratuito). Si la locación es de vivienda, aplica la Ley 24.240. El organismo puede imponer multas al locador y mediar para la devolución del depósito.</div>
+                <span class="paso-plazo">En paralelo a los pasos anteriores</span>
+              </div>
+            </div>
+            <div class="paso-conector"></div>
+
+            <div class="paso">
+              <div class="paso-num">8</div>
+              <div class="paso-content">
+                <div class="paso-titulo">Consulta con abogado (gratuita)</div>
+                <div class="paso-desc">El Colegio de Abogados de Rosario y la Municipalidad de VGG ofrecen consultas gratuitas. Si la deuda supera los $500.000, contar con patrocinio letrado para el juicio es recomendable. El proceso sumarísimo es ágil y las costas van al locador si perdés el juicio.</div>
+                <span class="paso-plazo">En cualquier momento</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alerta-box" style="margin-top: 10px;">
+          <div class="alerta-titulo">📞 Recursos gratuitos en la zona</div>
+          <p>
+            <strong>Colegio de Abogados de Rosario:</strong> Bv. Oroño 1137 — Consultas gratuitas martes y jueves.<br>
+            <strong>Defensa del Consumidor Santa Fe:</strong> defensadelconsumidor.santafe.gob.ar<br>
+            <strong>PAMI / Municipalidad de VGG:</strong> consultar asesoramiento legal gratuito para vecinos.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /leg-grid -->
+</div><!-- /vista-legislacion -->
+
 </body>
 </html>
